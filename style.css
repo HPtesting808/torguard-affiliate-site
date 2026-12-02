@@ -263,3 +263,159 @@ footer {
     .card { padding: 24px; }
     .cta-button { width: 100%; text-align: center; }
 }
+
+
+/* --- FAQ Section --- */
+.faq {
+    padding: 100px 0;
+    background: rgba(255, 255, 255, 0.02);
+}
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.faq-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+.faq-question {
+    width: 100%;
+    text-align: left;
+    padding: 20px 24px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.faq-question::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+    transition: transform 0.3s ease;
+}
+.faq-item.active .faq-question::after {
+    transform: rotate(45deg);
+}
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding: 0 24px;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+}
+.faq-item.active .faq-answer {
+    max-height: 200px;
+    padding-bottom: 20px;
+}
+
+/* --- Expert Verdict Box --- */
+.verdict-box {
+    background: linear-gradient(135deg, rgba(0, 242, 255, 0.1) 0%, rgba(112, 0, 255, 0.1) 100%);
+    border: 2px solid var(--accent-cyan);
+    border-radius: 24px;
+    padding: 40px;
+    margin: 40px 0;
+    text-align: center;
+}
+.verdict-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--accent-cyan);
+}
+.verdict-rating {
+    font-size: 2.5rem;
+    color: var(--accent-gold);
+    margin-bottom: 20px;
+}
+.verdict-summary {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    font-weight: 600;
+}
+.verdict-action {
+    margin-top: 25px;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+}
+
+/* --- Pros & Cons --- */
+.pros-cons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+}
+.pc-card {
+    padding: 32px;
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+}
+.pc-card.pros {
+    background: rgba(0, 255, 100, 0.05);
+    border: 1px solid rgba(0, 255, 100, 0.2);
+}
+.pc-card.cons {
+    background: rgba(255, 50, 50, 0.05);
+    border: 1px solid rgba(255, 50, 50, 0.2);
+}
+.pc-card h3 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.pc-card ul {
+    list-style: none;
+}
+.pc-card ul li {
+    margin-bottom: 12px;
+    padding-left: 28px;
+    position: relative;
+    font-size: 1rem;
+    color: var(--text-dim);
+}
+.pc-card ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+.pc-card.pros ul li::before { color: #00ff64; }
+.pc-card.cons ul li::before { color: #ff3232; }
+
+/* --- Trust Signals --- */
+.trust-bar {
+    padding: 40px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+.trust-bar p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.trust-logos {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    filter: grayscale(1) opacity(0.5);
+}
+.trust-logo { font-weight: 800; font-size: 1.2rem; }
+
+@media (max-width: 768px) {
+    .pros-cons-grid { grid-template-columns: 1fr; }
+}
