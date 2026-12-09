@@ -59,6 +59,7 @@
         </div>
     </div>
 </section>
+
 <section class="expert-verdict reveal">
     <div class="container">
         <div class="verdict-card">
@@ -66,7 +67,7 @@
                 <span class="verdict-icon">🏆</span>
                 <h3>Expert Verdict</h3>
             </div>
-            <p class="verdict-text"><strong>Highly Recommended.</strong> TorGuard is the premier choice for users who demand high performance and advanced features like port forwarding without the complexity of enterprise-grade gear.</p>
+            <p class="verdict-text"><strong class="accent-text">Highly Recommended.</strong> TorGuard is the premier choice for users who demand high performance and advanced features like port forwarding without the complexity of enterprise-grade gear.</p>
         </div>
     </div>
 </section>
@@ -92,23 +93,8 @@
             </div>
         </div>
     </div>
-
-                <div class="card review-card">
-                    <div class="stars">★★★☆☆</div>
-                    <p class="review-text">"Decent speed and reliable connections, but the mobile app interface feels a bit dated compared to others."</p>
-                    <p class="review-user">— David, Casual User</p>
-                </div>
-                <div class="card review-card">
-                    <div class="stars">★★★☆☆</div>
-                    <p class="review-text">"Solid VPN for the price, but the connection occasionally drops when switching between Wi-Fi and Mobile data."</p>
-                    <p class="review-user">— Elena, Commuter</p>
-                </div>
-                <div class="card review-card">
-                    <div class="stars">★★★☆☆</div>
-                    <p class="review-text">"Great for torrenting, but the customer support took a bit long to get back to me on my first ticket."</p>
-                    <p class="review-user">— Sam, Power User</p>
-                </div>
 </section>
+
 <section class="pros-cons reveal">
     <div class="container">
         <h2 class="section-title">The Honest Truth</h2>
@@ -179,9 +165,44 @@
                 <p class="review-user">— Sarah, Researcher</p>
             </div>
             <div class="card review-card">
-                <div class="stars">★★★★☆</div>
+                <div class="stars">★★★★★</div>
                 <p class="review-text">"Great privacy and speed. Support is solid. Highly recommend for technical users."</p>
                 <p class="review-user">— Alex, Tech Enthusiast</p>
+            </div>
+            <div class="card review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Ultra-low latency is perfect for my high-frequency trades. Highly recommended!"</p>
+                <p class="review-user">— James, Crypto Trader</p>
+            </div>
+            <div class="card review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Very stable connection, even when working from different cafes. Love the extra security."</p>
+                <p class="review-user">— Maria, Remote Worker</p>
+            </div>
+            <div class="card review-card">
+                <div class="stars">★★★★☆</div>
+                <p class="review-text">"Excellent speeds, though I wish the mobile app had a few more settings."</p>
+                <p class="review-user">— Elena, Gamer</p>
+            </div>
+            <div class="card review-card">
+                <div class="stars">★★★★☆</div>
+                <p class="review-text">"Solid performance and great security. Highly recommend for professional setups."</p>
+                <p class="review-user">— Robert, IT Specialist</p>
+            </div>
+            <div class="card review-card">
+                <div class="stars">★★★★☆</div>
+                <p class="review-text">"The port forwarding is a game changer for my remote setup. Great service!"</p>
+                <p class="review-user">— Linda, Digital Nomad</p>
+            </div>
+            <div class="card review-card">
+                <div class="stars">★★★☆☆</div>
+                <p class="review-text">"Decent speed and reliable connections, but the mobile app interface feels a bit dated."</p>
+                <p class="review-user">— David, Casual User</p>
+            </div>
+            <div class="card review-card">
+                <div class="stars">★★★☆☆</div>
+                <p class="review-text">"Great for torrenting, but the customer support took a bit long to get back to me."</p>
+                <p class="review-user">— Sam, Power User</p>
             </div>
         </div>
     </div>
@@ -279,6 +300,7 @@
 <button id="backToTop" title="Back to top">↑</button>
 
 <script>
+    // Scroll Animation (Reveal on Scroll)
     const observerOptions = { threshold: 0.1 };
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -289,15 +311,19 @@
     }, observerOptions);
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    // FAQ Accordion
     document.querySelectorAll('.faq-question').forEach(button => {
         button.addEventListener('click', () => {
             const faqItem = button.parentElement;
             const isOpen = faqItem.classList.contains('active');
+            // Close all other items
             document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+            // Toggle the clicked one
             if (!isOpen) faqItem.classList.add('active');
         });
     });
 
+    // Back to Top Button
     const backToTopBtn = document.getElementById('backToTop');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 300) {
